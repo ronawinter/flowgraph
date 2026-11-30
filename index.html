@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תהליך: מסקר שטח להחלטה</title>
+<style>
+  :root{
+    --c1:#5b8c3a; --c2:#2f7d8c; --c3:#3a5f9e; --c4:#b5651d;
+    --text:#2b2b2b; --arrow:#9aa3a8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:transparent}
+  body{
+    font-family:"Assistant","Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif;
+    color:var(--text);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px 12px;
+  }
+  .flow{
+    list-style:none;display:flex;flex-direction:row;align-items:center;
+    gap:0;width:100%;max-width:1000px;
+  }
+  .step{
+    flex:1 1 0;min-width:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    padding:22px 12px;border-radius:14px;
+    background:#fff;border:2px solid var(--c);
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    text-align:center;
+    opacity:0;transform:translateY(12px);
+    animation:in .5s ease forwards;
+    animation-delay:calc(var(--i) * .35s);
+  }
+  .num{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--c);color:#fff;font-weight:700;font-size:17px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .label{font-size:clamp(16px,2.2vw,21px);font-weight:700;color:var(--c);line-height:1.25}
+  .arrow{
+    flex:0 0 44px;display:flex;align-items:center;justify-content:center;
+    opacity:0;animation:in .4s ease forwards;
+    animation-delay:calc(var(--i) * .35s + .2s);
+  }
+  .arrow svg{width:30px;height:30px;fill:var(--arrow);transform:scaleX(-1)} /* points left (RTL) */
+
+  @keyframes in{to{opacity:1;transform:none}}
+
+  /* narrow screens (phones / narrow StoryMaps column): stack vertically */
+  @media (max-width:560px){
+    .flow{flex-direction:column;max-width:320px}
+    .step{width:100%;flex:none;padding:16px 12px}
+    .arrow{flex:0 0 36px}
+    .arrow svg{transform:rotate(90deg)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .step,.arrow{animation:none;opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+  <ol class="flow" aria-label="תהליך העבודה: סקר שטח, ניתוח מרחבי, תוצר מונגש, החלטה">
+    <li class="step" style="--c:var(--c1);--i:0"><span class="num">1</span><span class="label">סקר שטח</span></li>
+    <li class="arrow" style="--i:0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H4z"/></svg></li>
+    <li class="step" style="--c:var(--c2);--i:1"><span class="num">2</span><span class="label">ניתוח מרחבי</span></li>
+    <li class="arrow" style="--i:1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H4z"/></svg></li>
+    <li class="step" style="--c:var(--c3);--i:2"><span class="num">3</span><span class="label">תוצר מונגש</span></li>
+    <li class="arrow" style="--i:2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H4z"/></svg></li>
+    <li class="step" style="--c:var(--c4);--i:3"><span class="num">4</span><span class="label">החלטה</span></li>
+  </ol>
+</body>
+</html>
