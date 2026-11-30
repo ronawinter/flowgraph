@@ -15,59 +15,106 @@
     font-family:"Assistant","Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif;
     color:var(--text);
     display:flex;align-items:center;justify-content:center;
-    padding:24px 12px;
+    padding:20px 12px;
   }
   .flow{
     list-style:none;display:flex;flex-direction:row;align-items:center;
-    gap:0;width:100%;max-width:1000px;
+    width:100%;max-width:1000px;
   }
   .step{
-    flex:1 1 0;min-width:0;
+    flex:1 1 0;min-width:0;min-height:175px;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-    padding:22px 12px;border-radius:14px;
+    padding:18px 12px;border-radius:14px;
     background:#fff;border:2px solid var(--c);
     box-shadow:0 2px 8px rgba(0,0,0,.08);
-    text-align:center;
-    opacity:0;transform:translateY(12px);
-    animation:in .5s ease forwards;
+    text-align:center;cursor:pointer;outline:none;
+    transition:background .25s, transform .25s, box-shadow .25s;
+    opacity:0;animation:in .5s ease forwards;
     animation-delay:calc(var(--i) * .35s);
   }
-  .num{
-    width:34px;height:34px;border-radius:50%;
-    background:var(--c);color:#fff;font-weight:700;font-size:17px;
+  .step{position:relative}
+  .icon{
+    width:54px;height:54px;border-radius:50%;
+    background:var(--c);color:#fff;
     display:flex;align-items:center;justify-content:center;
+    transition:background .25s,color .25s;
   }
-  .label{font-size:clamp(16px,2.2vw,21px);font-weight:700;color:var(--c);line-height:1.25}
+  .icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .num{
+    position:absolute;top:8px;right:10px;
+    font-size:13px;font-weight:700;color:var(--c);opacity:.75;
+    transition:color .25s;
+  }
+  .label{font-size:clamp(16px,2.2vw,21px);font-weight:700;color:var(--c);line-height:1.25;transition:color .25s}
+  .desc{
+    font-size:14px;line-height:1.4;color:#fff;
+    max-height:0;opacity:0;overflow:hidden;
+    transition:max-height .3s ease, opacity .3s ease;
+  }
+
+  /* hover / keyboard focus / tap */
+  .step:hover,.step:focus-visible,.step.active{
+    background:var(--c);transform:translateY(-4px);
+    box-shadow:0 8px 18px rgba(0,0,0,.18);
+  }
+  .step:hover .label,.step:focus-visible .label,.step.active .label{color:#fff}
+  .step:hover .icon,.step:focus-visible .icon,.step.active .icon{background:#fff;color:var(--c)}
+  .step:hover .num,.step:focus-visible .num,.step.active .num{color:#fff}
+  .step:hover .desc,.step:focus-visible .desc,.step.active .desc{max-height:80px;opacity:1}
+
   .arrow{
-    flex:0 0 44px;display:flex;align-items:center;justify-content:center;
+    flex:0 0 40px;display:flex;align-items:center;justify-content:center;
     opacity:0;animation:in .4s ease forwards;
     animation-delay:calc(var(--i) * .35s + .2s);
   }
-  .arrow svg{width:30px;height:30px;fill:var(--arrow);transform:scaleX(-1)} /* points left (RTL) */
+  .arrow svg{width:28px;height:28px;fill:var(--arrow);transform:scaleX(-1)}
 
-  @keyframes in{to{opacity:1;transform:none}}
+  @keyframes in{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
 
-  /* narrow screens (phones / narrow StoryMaps column): stack vertically */
+  /* narrow screens: stack vertically */
   @media (max-width:560px){
-    .flow{flex-direction:column;max-width:320px}
-    .step{width:100%;flex:none;padding:16px 12px}
-    .arrow{flex:0 0 36px}
+    .flow{flex-direction:column;max-width:340px}
+    .step{width:100%;flex:none;min-height:0;padding:14px 12px}
+    .arrow{flex:0 0 32px}
     .arrow svg{transform:rotate(90deg)}
   }
   @media (prefers-reduced-motion:reduce){
-    .step,.arrow{animation:none;opacity:1;transform:none}
+    .step,.arrow{animation:none;opacity:1}
+    .step,.desc{transition:none}
   }
 </style>
 </head>
 <body>
   <ol class="flow" aria-label="תהליך העבודה: סקר שטח, ניתוח מרחבי, תוצר מונגש, החלטה">
-    <li class="step" style="--c:var(--c1);--i:0"><span class="num">1</span><span class="label">סקר שטח</span></li>
+    <li class="step" tabindex="0" style="--c:var(--c1);--i:0">
+      <span class="num">1</span><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21c0-9 6-15 15-16-1 9-7 15-15 16z"/><path d="M5 21l8-8"/></svg></span><span class="label">סקר שטח</span>
+      <span class="desc">מיני צומח, בעלי-חיים, אתרי נוף ומורשת, מיפוי מפגעים</span>
+    </li>
     <li class="arrow" style="--i:0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H4z"/></svg></li>
-    <li class="step" style="--c:var(--c2);--i:1"><span class="num">2</span><span class="label">ניתוח מרחבי</span></li>
+    <li class="step" tabindex="0" style="--c:var(--c2);--i:1">
+      <span class="num">2</span><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg></span><span class="label">ניתוח מרחבי</span>
+      <span class="desc">עיבוד הנתונים ב-GIS וזיהוי ערכיות ורגישות</span>
+    </li>
     <li class="arrow" style="--i:1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H4z"/></svg></li>
-    <li class="step" style="--c:var(--c3);--i:2"><span class="num">3</span><span class="label">תוצר מונגש</span></li>
+    <li class="step" tabindex="0" style="--c:var(--c3);--i:2">
+      <span class="num">3</span><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span><span class="label">תוצר מונגש</span>
+      <span class="desc">מפות, מפות סיפור ודשבורדים ברורים לכל קהל</span>
+    </li>
     <li class="arrow" style="--i:2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H4z"/></svg></li>
-    <li class="step" style="--c:var(--c4);--i:3"><span class="num">4</span><span class="label">החלטה</span></li>
+    <li class="step" tabindex="0" style="--c:var(--c4);--i:3">
+      <span class="num">4</span><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span class="label">החלטה</span>
+      <span class="desc">תכנון וניהול שטחים פתוחים על בסיס מידע</span>
+    </li>
   </ol>
+<script>
+  // tap support for touch screens: tap a step to open it, tap again to close
+  document.querySelectorAll('.step').forEach(function(s){
+    s.addEventListener('click',function(){
+      var on=s.classList.contains('active');
+      document.querySelectorAll('.step').forEach(function(x){x.classList.remove('active')});
+      if(!on) s.classList.add('active');
+    });
+  });
+</script>
 </body>
 </html>
